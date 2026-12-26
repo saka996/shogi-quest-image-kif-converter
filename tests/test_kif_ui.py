@@ -109,3 +109,22 @@ def test_export_edited_position_uses_supplied_board_and_hands() -> None:
     assert response["ok"] is True
     assert " w 2P " in response["export"]["sfen"]
     assert "先手の持駒：歩二" in response["export"]["kif"]
+
+
+def test_desktop_ui_uses_bundled_models_and_public_api() -> None:
+    from shogi_gazo_desktop._tools.serve_image_kif_ui import HTML
+    from shogi_gazo_desktop.paths import BUNDLED_MODEL_PATHS_BY_TARGET_HINT
+
+    for style in BUNDLED_MODEL_PATHS_BY_TARGET_HINT:
+        assert f'value="{style}"' in HTML
+    assert 'fetch("/api/recognize",' in HTML
+    assert 'fetch("/api/export",' in HTML
+    assert "await fileToDataUrl(inputFile)" in HTML
+    for button in ("fullImageLink", "copyKif", "downloadKif", "copySfen"):
+        assert f'id="{button}"' in HTML
+
+
+def test_vision_features_available() -> None:
+    import cv2
+
+    assert callable(cv2.HOGDescriptor)

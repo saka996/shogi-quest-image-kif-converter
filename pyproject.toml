@@ -7,7 +7,7 @@ name = "shogi-gazo-desktop"
 version = "0.1.0"
 description = "Windows HTML UI and CLI for converting Shogi Quest screenshot images to KIF/SFEN."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
   { name = "shogi_gazo_desktop contributors" }
@@ -15,8 +15,8 @@ authors = [
 dependencies = [
   "pillow",
   "numpy",
-  "opencv-python",
-  "scikit-learn",
+  "opencv-python>=4.8,<5",
+  "scikit-learn==1.8.0",
   "joblib",
 ]
 
@@ -40,7 +40,7 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-shogi_gazo_desktop = ["assets/legacy_drawables/*.png"]
+shogi_gazo_desktop = ["assets/legacy_drawables/*.png", "_tools/kif_ui.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

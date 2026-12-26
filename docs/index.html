@@ -10,12 +10,12 @@
   <meta property="og:description" content="将棋クエストの一文字駒スクリーンショットから局面を認識し、KIF/SFENへ変換するWindows向けHTML UIです。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://saka996.github.io/shogi-quest-image-kif-converter/">
-  <meta property="og:image" content="https://saka996.github.io/shogi-quest-image-kif-converter/assets/html-ui-actual-2026-05-11.png">
+  <meta property="og:image" content="https://saka996.github.io/shogi-quest-image-kif-converter/assets/kif-ui.png">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="将棋クエスト KIF変換・画像認識ツール">
   <meta name="twitter:description" content="将棋クエストの一文字駒スクリーンショットを画像認識し、KIF/SFENへ変換するWindows向けHTML UIです。">
-  <meta name="twitter:image" content="https://saka996.github.io/shogi-quest-image-kif-converter/assets/html-ui-actual-2026-05-11.png">
+  <meta name="twitter:image" content="https://saka996.github.io/shogi-quest-image-kif-converter/assets/kif-ui.png">
   <style>
     :root {
       color-scheme: light;
@@ -110,7 +110,7 @@
     "url": "https://saka996.github.io/shogi-quest-image-kif-converter/",
     "codeRepository": "https://github.com/saka996/shogi-quest-image-kif-converter",
     "downloadUrl": "https://github.com/saka996/shogi-quest-image-kif-converter/archive/refs/heads/main.zip",
-    "image": "https://saka996.github.io/shogi-quest-image-kif-converter/assets/html-ui-actual-2026-05-11.png",
+    "image": "https://saka996.github.io/shogi-quest-image-kif-converter/assets/kif-ui.png",
     "inLanguage": "ja",
     "isAccessibleForFree": true,
     "programmingLanguage": "Python",
@@ -164,7 +164,7 @@
         <strong>Shogi Quest Image KIF Converter</strong> は、将棋クエストの一文字駒スクリーンショットから局面を認識し、
         盤面と持ち駒を確認しながら <strong>KIF</strong> / <strong>SFEN</strong> / JSON へ変換するWindows向けの非公式ツールです。
       </p>
-      <img class="screenshot" src="assets/html-ui-actual-2026-05-11.png" alt="将棋クエストのスクリーンショットを画像認識してKIF/SFENへ変換するHTML UI画面" loading="eager">
+      <img class="screenshot" src="assets/kif-ui.png" alt="将棋クエストのスクリーンショットを画像認識してKIF/SFENへ変換するHTML UI画面" loading="eager">
       <div class="actions">
         <a class="button" href="https://github.com/saka996/shogi-quest-image-kif-converter">GitHubでダウンロード</a>
         <a class="button secondary" href="https://github.com/saka996/shogi-quest-image-kif-converter#%E3%81%AF%E3%81%98%E3%82%81%E3%81%A6%E4%BD%BF%E3%81%86%E6%89%8B%E9%A0%86html-ui">使い方を見る</a>
@@ -184,10 +184,10 @@
       <h2>スクリーンショットをKIF/SFENへ変換する使い方</h2>
       <ol>
         <li>GitHubからZIPをダウンロードして展開します。</li>
-        <li>初回だけ <code>py -m pip install -e .</code> を実行します。</li>
+        <li>初回はPython 3.12を用意し、<a href="https://github.com/saka996/shogi-quest-image-kif-converter#readme">READMEの導入手順</a>で環境を作ります。</li>
         <li><code>start_kif_ui.cmd</code> をダブルクリックしてHTML UIを開きます。</li>
         <li>将棋クエストのスクリーンショットを選択、またはクリップボードから貼り付けます。</li>
-        <li>元画像と認識結果を見比べ、問題なければKIFまたはSFENをコピーします。</li>
+        <li>認識スタイルと手番を選び「認識してKIF作成」を押します。左の元画像と右の認識結果を見比べ、マスのダブルクリックで修正してからKIF保存やSFENコピーを行います。</li>
       </ol>
       <p class="note">HTML UIはPC内のローカルサーバーで動きます。画像を外部サーバーへアップロードする仕組みではありません。</p>
     </section>

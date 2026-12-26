@@ -10,15 +10,17 @@ Project page: https://saka996.github.io/shogi-quest-image-kif-converter/
 
 ## 画面イメージ
 
-![スクリーンショットを画像認識してKIF/SFENへ変換するHTML UI画面](docs/assets/html-ui-actual-2026-05-11.png)
+![スクリーンショットを画像認識してKIF/SFENへ変換するHTML UI画面](docs/assets/kif-ui.png)
 
-左に元画像、中央に認識結果、右にKIF/SFENが表示されます。盤面のマスや持ち駒をクリックすると、元画像のどの位置と対応しているか確認できます。
+左に元画像、右に認識結果とKIF/SFENの出力欄が表示されます。盤面のマスや持ち駒をクリックすると、元画像のどの位置と対応しているか確認できます。
 
 ## スクリーンショットをKIF/SFENへ変換する手順（HTML UI）
 
 将棋クエストまたはぴよ将棋の一文字駒スクリーンショットを、ブラウザ画面で確認しながらKIF/SFENに変換する手順です。Windowsでは `start_kif_ui.cmd` をダブルクリックして使います。
 
 ### 最初の準備（1回だけ）
+
+Windowsでは [Python 3.12](https://www.python.org/downloads/windows/) を使用します。以前の版を使っていた場合も、新しいフォルダに展開して準備してください。
 
 1. GitHubのページで、緑色の `Code` ボタンを押します。
 2. `Download ZIP` を押して、ZIPファイルをダウンロードします。
@@ -28,10 +30,11 @@ Project page: https://saka996.github.io/shogi-quest-image-kif-converter/
 6. 開いた黒い画面、または青い画面に次のコマンドを貼り付けて、Enterを押します。
 
 ```powershell
-py -m pip install -e .
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -e .
 ```
 
-ここまで終われば、次回からはこのコマンドを実行する必要はありません。
+画像認識AIの追加インストールや再学習は不要です。ここまで終われば、次回からはこのコマンドを実行する必要はありません。
 
 将棋クエスト一文字駒向けの学習済みモデルは `models\shogi_quest_ichimonji_piece_model.pkl`、ぴよ将棋一文字駒向けの学習済みモデルは `models\piyo_ichimonji_piece_model.pkl` として同梱済みです。通常は別途モデルを用意する必要はありません。
 
@@ -41,8 +44,11 @@ py -m pip install -e .
 2. ブラウザが開いたら、`画像を選択` からスクリーンショットを選びます。
 3. クリップボードに画像がある場合は、画面上で `Ctrl+V` でも貼り付けできます。
 4. `認識スタイル` で、画像に合わせて `将棋クエスト 一文字` または `ぴよ将棋 一文字` を選びます。
-5. 盤面、先手の持ち駒、後手の持ち駒を元画像と見比べます。
-6. 問題なければ、KIFまたはSFENをコピーします。
+5. 手番を選び、`認識してKIF作成` を押します。学習済みの認識モデルは同梱されており、スタイルに合わせて自動で切り替わります。
+6. 左の元画像と右の盤面・双方の持ち駒を照合します。マスをクリックすると対応位置を確認でき、ダブルクリックで修正できます。必要に応じて `元画像を原寸で開く` や表示倍率を使います。
+7. `KIFコピー`、`KIF保存`、`SFENコピー` を選びます。文字列は「出力内容」で確認できます。
+
+[手元将棋](https://github.com/saka996/temoto-shogi-public)で復習する場合は、対局後に詰みのある局面のSFENをコピーし、「詰将棋の問題集」→「問題を手動で追加」に貼り付けます。画像認識と詰探索はそれぞれ別のツールで行います。
 
 ### 終了するとき
 
@@ -101,13 +107,16 @@ UIでは次を確認できます。
 - 元画像と認識結果の盤面を横に並べて確認
 - 先手の持ち駒と後手の持ち駒を盤面の上下に表示
 - マスや持ち駒をクリックして、元画像のどの位置と対応しているか確認
-- KIF/SFENをコピーまたはダウンロード
+- KIFをコピー・保存、SFENをコピー
 
-初回だけPython環境が必要です。将棋クエスト一文字駒向けのモデルと学習用画像、ぴよ将棋一文字駒向けのモデルを同梱しています。ぴよ将棋モデルを再作成する場合は、ローカルにあるぴよ将棋一文字駒のスクリーンショットが必要です。別アプリや別スタイル向けに作り直す場合は、下の「モデルを用意する」のコマンドで別モデルを作成できます。
+Python 3.11以上が必要です。セットアップは初回のみです。将棋クエスト一文字駒向けのモデルと学習用画像、ぴよ将棋一文字駒向けのモデルを同梱しています。ぴよ将棋モデルを再作成する場合は、ローカルにあるぴよ将棋一文字駒のスクリーンショットが必要です。別アプリや別スタイル向けに作り直す場合は、下の「モデルを用意する」のコマンドで別モデルを作成できます。
 
 詳しい手順は [docs/HTML_UI_USAGE_JA.md](docs/HTML_UI_USAGE_JA.md) を参照してください。
 
 ### HTML UIで困ったとき
+
+- 以前の画面が開く場合は、起動中の旧サーバーを閉じてから新しいフォルダの `start_kif_ui.cmd` を開いてください。他のプロセスは自動終了しません。
+- 認識時に `HOGDescriptor` のエラーが出る場合は、上記の仮想環境で依存関係を入れ直してください。公開モデルの学習時に合わせて scikit-learn 1.8.0 を使い、OpenCV は4系に限定しています。
 
 - `models\shogi_quest_ichimonji_piece_model.pkl` または `models\piyo_ichimonji_piece_model.pkl` が見つからない場合は、リポジトリを最新化するか、下の「モデルを用意する」の手順で作り直してください。
 - ブラウザが自動で開かない場合は、`start_kif_ui.cmd` の画面を開いたまま `http://127.0.0.1:8765/` をブラウザで開いてください。
@@ -265,6 +274,8 @@ This bundled HTML UI is currently intended for Shogi Quest and Piyo Shogi screen
 
 ### First-Time Setup
 
+Install Python 3.12 with the Windows Python launcher.
+
 1. On the GitHub page, click the green `Code` button.
 2. Click `Download ZIP`.
 3. Right-click the downloaded ZIP file and choose `Extract All`.
@@ -273,7 +284,8 @@ This bundled HTML UI is currently intended for Shogi Quest and Piyo Shogi screen
 6. Paste the following command and press Enter.
 
 ```powershell
-py -m pip install -e .
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -e .
 ```
 
 You only need to run this command once.
@@ -286,8 +298,9 @@ The trained models for one-character pieces are included at `models\shogi_quest_
 2. When the browser opens, click `画像を選択` and choose a screenshot.
 3. If an image is already in your clipboard, you can also paste it with `Ctrl+V`.
 4. Choose `将棋クエスト 一文字` or `ぴよ将棋 一文字` in `認識スタイル` to match the screenshot.
-5. Compare the board, sente captured pieces, and gote captured pieces with the original image.
-6. If everything looks correct, copy KIF or SFEN.
+5. Choose the side to move and click 認識してKIF作成. The selected style determines which bundled model is used.
+6. Compare the original on the left with the board and hands on the right. Double-click a square to edit it.
+7. Copy KIF or SFEN, or save the KIF file.
 
 The UI automatically switches between the bundled Shogi Quest and Piyo Shogi models based on that recognition style.
 
